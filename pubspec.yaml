@@ -1,0 +1,51 @@
+name: flutter_assessment
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  flutter_svg: ^2.2.1
+  vector_graphics: ^1.1.19
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.7.1
+  flutter_gen_runner: ^5.12.0
+  vector_graphics_compiler: ^1.1.19
+
+flutter:
+  uses-material-design: true
+  assets:
+  - google_fonts/
+  - assets/images/
+  - path: assets/svg_images/
+  - path: assets/icons/
+    transformers:
+      - package: vector_graphics_compiler
+  
+  fonts:
+    - family: Public Sans
+      fonts:
+        - asset: google_fonts/PublicSans-Black.ttf
+          weight: 800
+        - asset: google_fonts/PublicSans-Bold.ttf
+          weight: 700
+        - asset: google_fonts/PublicSans-SemiBold.ttf
+          weight: 600
+        - asset: google_fonts/PublicSans-Medium.ttf
+          weight: 500
+        - asset: google_fonts/PublicSans-Regular.ttf
+          weight: 400
+
+flutter_gen:
+  integrations:
+    image: true
+    flutter_svg: true
