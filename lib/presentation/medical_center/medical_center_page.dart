@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../core/themes/theme.dart';
+import '../../domain/entities/doctor_entity.dart';
 import '../../gen/assets.gen.dart';
+import 'widgets/doctor_card.dart';
+import 'widgets/medical_center_card.dart';
+import 'widgets/product_card.dart';
+import 'widgets/section_header.dart';
 
 class MedicalCenterPage extends StatelessWidget {
   const MedicalCenterPage({super.key});
@@ -15,505 +20,328 @@ class MedicalCenterPage extends StatelessWidget {
         title: const Text('Medical Center'),
         toolbarHeight: 87,
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(26),
-        ),
+      body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 10),
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                color: Colors.grey,
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(26),
               ),
-              width: 60,
-              height: 3,
-            ),
-            const SizedBox(height: 15),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppStyle.appPaddingVal,
-                ),
-                child: Column(
-                  children: [
-                    TextField(
-                      cursorHeight: 12,
-                      decoration: InputDecoration(
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 15,
-                        ),
-                        prefixIcon: const IconButton(
-                          icon: Icon(
-                            IconsaxPlusLinear.search_normal_1,
-                            color: AppColors.black,
-                            size: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          onPressed: null,
-                        ),
-                        suffixIcon: IconButton(
-                          icon: Assets.icons.filter.svg(height: 18),
-                          onPressed: null,
-                        ),
-                        // suffixIconConstraints: const BoxConstraints(maxHeight: 16),
-                        hintText: 'Search',
-                        filled: true,
-                        fillColor: AppColors.lightGrey,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.lightGrey,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.lightGrey,
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.lightGrey,
-                          ),
-                        ),
-                      ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 10),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100),
+                      color: Colors.grey,
                     ),
-                    const SizedBox(height: 25),
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppColors.lightBlue,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: AppColors.white,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              spacing: 10,
-                              children: [
-                                const CircleAvatar(
-                                  radius: 18,
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Jason Smith',
-                                      style: AppTextStyle.bodyLarge.copyWith(
-                                        color: AppColors.black,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Text(
-                                      'Dentist ABC Medical Center',
-                                      style: AppTextStyle.bodyMedium.copyWith(),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          Row(
-                            spacing: 10,
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      spacing: 12,
-                                      children: [
-                                        const Icon(
-                                          IconsaxPlusLinear.calendar_tick,
-                                          color: AppColors.white,
-                                          size: 18,
-                                        ),
-                                        Text(
-                                          '7 October 2021',
-                                          style: AppTextStyle.bodyMedium.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Row(
-                                      spacing: 12,
-                                      children: [
-                                        const Icon(
-                                          IconsaxPlusLinear.clock_1,
-                                          color: AppColors.white,
-                                          size: 18,
-                                          // fontWeight: FontWeight.w700,
-                                        ),
-                                        Text(
-                                          '08:00 AM -10:00 AM',
-                                          style: AppTextStyle.bodyMedium.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const CircleAvatar(
-                                backgroundColor: AppColors.white,
-                                child: Icon(
-                                  IconsaxPlusBold.send_2,
-                                  color: AppColors.success,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      spacing: 10,
-                      children: List.generate(
-                        3,
-                        (index) => Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          height: 3,
-                          width: 15,
-                          decoration: BoxDecoration(
-                            color: index == 0 ? AppColors.primary : AppColors.primary.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 25),
-                    GridView.count(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 15,
-
+                    width: 60,
+                    height: 3,
+                  ),
+                  const SizedBox(height: 15),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: AppStyle.appPaddingVal),
+                    child: Column(
                       children: [
-                        ProductCard(
-                          iconColor: const Color(0xFFA0B6EA),
-                          bgColor: const Color(0xFFF9F5FF),
-                          icon: Assets.icons.menuBoard.svg(),
-                          title: 'Book Doctor\nAppointment',
-                          subtitle: 'Find a Doctor or Specialist',
-                        ),
-                        ProductCard(
-                          iconColor: const Color(0xFFAAF0C4),
-                          bgColor: const Color(0xFFEDFCF2),
-                          icon: Assets.icons.building.svg(),
-                          title: 'Book Hospital\nAppointment',
-                          subtitle: 'Locate nearby hospital to visit',
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    const SectionHeader(label: 'Categories'),
-                    const SizedBox(height: 10),
-                    GridView.builder(
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: Categories.values.length,
-
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 4,
-                        crossAxisSpacing: 15,
-                        mainAxisSpacing: 15,
-                      ),
-                      itemBuilder: (context, index) {
-                        final category = Categories.values[index];
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            color: AppColors.lightGrey,
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          alignment: Alignment.center,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(child: category.icon),
-                              const SizedBox(height: 5),
-                              Text(
-                                category.name,
-                                style: AppTextStyle.bodySmall.copyWith(
-                                  fontWeight: FontWeight.w600,
+                        Row(
+                          spacing: 10,
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                cursorHeight: 12,
+                                decoration: InputDecoration(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 15,
+                                  ),
+                                  prefixIcon: const IconButton(
+                                    icon: Icon(
+                                      IconsaxPlusLinear.search_normal_1,
+                                      color: AppColors.black,
+                                      size: 18,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    onPressed: null,
+                                  ),
+                                  suffixIcon: IconButton(
+                                    icon: Assets.icons.filter.svg(height: 18),
+                                    onPressed: null,
+                                  ),
+                                  hintText: 'Search',
+                                  filled: true,
+                                  fillColor: AppColors.lightGrey,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.lightGrey,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.lightGrey,
+                                    ),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                    borderSide: const BorderSide(
+                                      color: AppColors.lightGrey,
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 10),
-                    const SectionHeader(label: 'Nearest Doctors'),
-                    const SizedBox(height: 10),
-                    ...List.generate(3, (index) => const DoctorCard()),
-                    const SizedBox(height: 50),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class DoctorCard extends StatelessWidget {
-  const DoctorCard({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.1),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      margin: const EdgeInsets.only(bottom: 15),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const CircleAvatar(),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'White Mond',
-                        style: AppTextStyle.buttonLarge,
-                      ),
-                      const Text('Neurologist | 15 Years'),
-                      const Text.rich(
-                        TextSpan(
-                          text: '4.9 ',
-                          children: [
-                            WidgetSpan(
-                              alignment: PlaceholderAlignment.middle,
-                              child: Icon(
-                                Icons.star_rate_rounded,
-                                size: 18,
-                                color: AppColors.orange,
+                            ),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                color: AppColors.lightGrey,
+                              ),
+                              padding: const EdgeInsets.all(15),
+                              child: const Icon(
+                                IconsaxPlusLinear.map,
+                                color: AppColors.primary,
+                                weight: 2,
                               ),
                             ),
-                            TextSpan(text: ' 440 Reviews'),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.favorite,
-                  color: AppColors.error,
-                  size: 20,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Row(
-              spacing: 10,
-              children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      const Icon(
-                        IconsaxPlusLinear.calendar,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Tomorrow',
-                          style: AppTextStyle.bodyMedium.copyWith(
-                            color: AppColors.primary,
+                        const SizedBox(height: 25),
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: AppColors.lightBlue,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  spacing: 10,
+                                  children: [
+                                    Container(
+                                      height: 36,
+                                      width: 36,
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage(Assets.images.doc1.path),
+                                          fit: BoxFit.cover,
+                                        ),
+                                        border: Border.all(
+                                          color: AppColors.lightGrey,
+                                          width: 1.13,
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Jason Smith',
+                                          style: AppTextStyle.bodyLarge.copyWith(
+                                            color: AppColors.black,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Text(
+                                          'Dentist ABC Medical Center',
+                                          style: AppTextStyle.bodyMedium.copyWith(),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              Row(
+                                spacing: 10,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          spacing: 12,
+                                          children: [
+                                            const Icon(
+                                              IconsaxPlusLinear.calendar_tick,
+                                              color: AppColors.white,
+                                              size: 18,
+                                            ),
+                                            Text(
+                                              '7 October 2021',
+                                              style: AppTextStyle.bodyMedium.copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.white,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Row(
+                                          spacing: 12,
+                                          children: [
+                                            const Icon(
+                                              IconsaxPlusLinear.clock_1,
+                                              color: AppColors.white,
+                                              size: 18,
+                                              // fontWeight: FontWeight.w700,
+                                            ),
+                                            Text(
+                                              '08:00 AM -10:00 AM',
+                                              style: AppTextStyle.bodyMedium.copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.white,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const CircleAvatar(
+                                    backgroundColor: AppColors.white,
+                                    child: Icon(
+                                      IconsaxPlusBold.send_2,
+                                      color: AppColors.success,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Row(
-                    children: [
-                      const Icon(
-                        IconsaxPlusLinear.clock_1,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '10:30am-05:00pm',
-                          style: AppTextStyle.bodyMedium.copyWith(
-                            color: AppColors.primary,
+                        const SizedBox(height: 15),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          spacing: 10,
+                          children: List.generate(
+                            3,
+                            (index) => Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              height: 3,
+                              width: 15,
+                              decoration: BoxDecoration(
+                                color: index == 0 ? AppColors.primary : AppColors.primary.withValues(alpha: 0.2),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 25),
+                        GridView.count(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 15,
+                          padding: EdgeInsets.zero,
+                          children: [
+                            ProductCard(
+                              iconColor: const Color(0xFFA0B6EA),
+                              bgColor: const Color(0xFFF9F5FF),
+                              icon: Assets.icons.menuBoard.svg(),
+                              title: 'Book Doctor\nAppointment',
+                              subtitle: 'Find a Doctor or Specialist',
+                            ),
+                            ProductCard(
+                              iconColor: const Color(0xFFAAF0C4),
+                              bgColor: const Color(0xFFEDFCF2),
+                              icon: Assets.icons.building.svg(),
+                              title: 'Book Hospital\nAppointment',
+                              subtitle: 'Locate nearby hospital to visit',
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        const SectionHeader(label: 'Categories'),
+                        const SizedBox(height: 10),
+                        GridView.builder(
+                          padding: EdgeInsets.zero,
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: Categories.values.length,
+
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 15,
+                            mainAxisSpacing: 15,
+                          ),
+                          itemBuilder: (context, index) {
+                            final category = Categories.values[index];
+                            return Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                color: AppColors.lightGrey,
+                              ),
+                              padding: const EdgeInsets.all(10),
+                              alignment: Alignment.center,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(child: category.icon),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    category.name,
+                                    style: AppTextStyle.bodySmall.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 10),
+                        const SectionHeader(label: 'Nearest Doctors'),
+                        const SizedBox(height: 10),
+                        ...List.generate(nearestDoctors.length, (index) => DoctorCard(nearestDoctors[index])),
+                        const SizedBox(height: 10),
+                        const SectionHeader(label: 'Nearest Medical Center'),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            const Divider(),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                const Icon(
-                  IconsaxPlusLinear.location,
-                  color: AppColors.success,
-                  size: 16,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  'Horizon Medical Center',
-                  style: AppTextStyle.bodyMedium.copyWith(
-                    color: AppColors.success,
+                  AspectRatio(
+                    aspectRatio: 1.7,
+                    child: ListView.separated(
+                      itemCount: 3,
+                      padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(bottom: 10),
+                      scrollDirection: Axis.horizontal,
+                      separatorBuilder: (context, index) => const SizedBox(width: 15),
+                      itemBuilder: (context, index) {
+                        return const MedicalCenterCard();
+                      },
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Spacer(),
-                const Text('2km Away'),
-              ],
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
+            const SizedBox(height: 30),
+            CircleAvatar(
+              radius: 26,
+              backgroundColor: AppColors.white.withValues(alpha: 0.05),
+              child: Assets.icons.checkShield.svg(height: 25),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                'Information shared via forms is\nencrypted and can only be viewed\nby those you share it with.',
+                textAlign: TextAlign.center,
+                style: AppTextStyle.bodyLarge.copyWith(color: AppColors.white, height: 1.5),
+              ),
+            ),
+            SizedBox(height: 50 + MediaQuery.viewPaddingOf(context).bottom),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class SectionHeader extends StatelessWidget {
-  const SectionHeader({
-    required this.label,
-    super.key,
-  });
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      spacing: 10,
-      children: [
-        Text(
-          label,
-          style: AppTextStyle.bodyLarge.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        TextButton(
-          onPressed: () {},
-          style: TextButton.styleFrom(
-            textStyle: const TextStyle(fontWeight: FontWeight.w500),
-          ),
-          child: const Row(
-            children: [
-              Text(
-                'See All',
-              ),
-              Icon(Icons.keyboard_arrow_right),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class ProductCard extends StatelessWidget {
-  const ProductCard({
-    required this.iconColor,
-    required this.bgColor,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    super.key,
-  });
-
-  final Color iconColor;
-  final Color bgColor;
-  final Widget icon;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 6.3,
-              vertical: 7.6,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: iconColor.withValues(alpha: 0.2),
-              border: Border.all(color: iconColor),
-            ),
-            child: icon,
-          ),
-
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppTextStyle.bodyLarge.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                subtitle,
-                style: AppTextStyle.bodySmall.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

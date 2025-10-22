@@ -27,7 +27,6 @@ flutter:
   assets:
   - google_fonts/
   - assets/images/
-  - path: assets/svg_images/
   - path: assets/icons/
     transformers:
       - package: vector_graphics_compiler

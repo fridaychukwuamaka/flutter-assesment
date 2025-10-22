@@ -49,36 +49,15 @@ class AppTheme {
       // minVerticalPadding: 0,
       horizontalTitleGap: 0,
     ),
-    checkboxTheme: CheckboxThemeData(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-      ),
-      // checkColor: WidgetStateProperty.all(AppColors.background),
-      // fillColor: WidgetStateProperty.resolveWith(
-      //   (states) {
-      //     if (states.contains(WidgetState.selected)) {
-      //       return AppColors.text;
-      //     }
-      //     return Colors.transparent;
-      //   },
-      // ),
-    ),
-    bottomAppBarTheme: const BottomAppBarThemeData(
-      // color: AppColors.backgroundSecondary,
-    ),
     appBarTheme: AppBarTheme(
-      titleTextStyle: AppTextStyle.buttonLarge.copyWith(
+      titleTextStyle: AppTextStyle.headlineSmall.copyWith(
         fontFamily: FontFamily.publicSans,
         color: AppColors.white,
       ),
-      // iconTheme: iconTheme.copyWith(color: AppColors.text),
       centerTitle: true,
       backgroundColor: AppColors.primary,
     ),
-    badgeTheme: const BadgeThemeData(
-      // backgroundColor: AppColors.text,
-      // textColor: AppColors.text,
-    ),
+
     dividerTheme: const DividerThemeData(
       thickness: 1,
       color: AppColors.lightGrey,

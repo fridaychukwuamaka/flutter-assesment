@@ -13,9 +13,9 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const MediaQuery(
-        data: MediaQueryData(textScaler: TextScaler.linear(0.85)),
-        child: MedicalCenterPage(),
+      home: MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(0.85)),
+        child: const MedicalCenterPage(),
       ),
     );
   }
