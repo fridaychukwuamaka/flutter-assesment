@@ -49,11 +49,56 @@ class $GoogleFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/search.svg
-  SvgGenImage get search => const SvgGenImage.vec('assets/icons/search.svg');
+  /// File path: assets/icons/building.svg
+  SvgGenImage get building =>
+      const SvgGenImage.vec('assets/icons/building.svg');
+
+  /// File path: assets/icons/dermis.svg
+  SvgGenImage get dermis => const SvgGenImage.vec('assets/icons/dermis.svg');
+
+  /// File path: assets/icons/ear.svg
+  SvgGenImage get ear => const SvgGenImage.vec('assets/icons/ear.svg');
+
+  /// File path: assets/icons/filter.svg
+  SvgGenImage get filter => const SvgGenImage.vec('assets/icons/filter.svg');
+
+  /// File path: assets/icons/heart.svg
+  SvgGenImage get heart => const SvgGenImage.vec('assets/icons/heart.svg');
+
+  /// File path: assets/icons/joint.svg
+  SvgGenImage get joint => const SvgGenImage.vec('assets/icons/joint.svg');
+
+  /// File path: assets/icons/lungs.svg
+  SvgGenImage get lungs => const SvgGenImage.vec('assets/icons/lungs.svg');
+
+  /// File path: assets/icons/menu_board.svg
+  SvgGenImage get menuBoard =>
+      const SvgGenImage.vec('assets/icons/menu_board.svg');
+
+  /// File path: assets/icons/stethoscope.svg
+  SvgGenImage get stethoscope =>
+      const SvgGenImage.vec('assets/icons/stethoscope.svg');
+
+  /// File path: assets/icons/stomach.svg
+  SvgGenImage get stomach => const SvgGenImage.vec('assets/icons/stomach.svg');
+
+  /// File path: assets/icons/teeth.svg
+  SvgGenImage get teeth => const SvgGenImage.vec('assets/icons/teeth.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [search];
+  List<SvgGenImage> get values => [
+    building,
+    dermis,
+    ear,
+    filter,
+    heart,
+    joint,
+    lungs,
+    menuBoard,
+    stethoscope,
+    stomach,
+    teeth,
+  ];
 }
 
 class Assets {

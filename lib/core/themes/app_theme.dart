@@ -81,7 +81,7 @@ class AppTheme {
     ),
     dividerTheme: const DividerThemeData(
       thickness: 1,
-      // color: AppColors.backgroundBorder,
+      color: AppColors.lightGrey,
       space: 1,
     ),
     useMaterial3: true,
