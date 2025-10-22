@@ -13,4 +13,8 @@ class AppColors {
   static const Color success = Color(0xFF20976C);
   static const Color error = Color(0xFFFF525E);
   static const Color orange = Color(0xFFF9E000);
+  static const Color productIconBlue = Color(0xFFA0B6EA);
+  static const Color productBgPurple = Color(0xFFF9F5FF);
+  static const Color productIconGreen = Color(0xFFAAF0C4);
+  static const Color productBgGreen = Color(0xFFEDFCF2);
 }

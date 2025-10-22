@@ -19,34 +19,27 @@ class AppTheme {
     ),
     iconTheme: iconTheme,
     cardTheme: CardThemeData(
-      // color: AppColors.backgroundSecondary,
       elevation: 0,
       shape: AppStyle.cardBorder,
       margin: EdgeInsets.zero,
     ),
     chipTheme: ChipThemeData(
-      labelStyle: AppTextStyle.bodySmall.copyWith(
-        // color: AppColors.textSecondary,
-      ),
+      labelStyle: AppTextStyle.bodySmall.copyWith(),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(6),
       ),
       side: BorderSide.none,
-      // backgroundColor: AppColors.backgroundSecondary,
     ),
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       titleTextStyle: AppTextStyle.bodyMedium.copyWith(
-        // color: AppColors.text,
         fontFamily: FontFamily.publicSans,
       ),
       subtitleTextStyle: AppTextStyle.bodySmall.copyWith(
-        // color: AppColors.textSecondary,
         fontFamily: FontFamily.publicSans,
       ),
       controlAffinity: ListTileControlAffinity.leading,
-      // minVerticalPadding: 0,
       horizontalTitleGap: 0,
     ),
     appBarTheme: AppBarTheme(
@@ -57,7 +50,6 @@ class AppTheme {
       centerTitle: true,
       backgroundColor: AppColors.primary,
     ),
-
     dividerTheme: const DividerThemeData(
       thickness: 1,
       color: AppColors.lightGrey,
